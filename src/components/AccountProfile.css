@@ -1,0 +1,87 @@
+.workspaceHeader .profileButton {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.profileIcon {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.profileIcon::before,
+.profileIcon::after {
+  position: absolute;
+  left: 50%;
+  border: 1.8px solid currentColor;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.profileIcon::before {
+  top: 1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.profileIcon::after {
+  bottom: 1px;
+  width: 16px;
+  height: 8px;
+  border-radius: 8px 8px 3px 3px;
+}
+
+.profileDialog {
+  position: fixed;
+  inset: 0;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(18px, 5vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--glass-shadow), 0 24px 70px #272a313b;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.profileDialog::backdrop {
+  background: #272a3166;
+}
+
+.profileDialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.profileDialogHeader h2 {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.profileDialogHeader p {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.profileDialogHeader button {
+  flex-shrink: 0;
+}
+
+.profileDialog .help {
+  margin: 0;
+}
+

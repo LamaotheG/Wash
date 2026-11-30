@@ -1,0 +1,340 @@
+:root {
+  --page-gutter: clamp(12px, 2.7vw, 28px);
+  --header-gap: max(12px, env(safe-area-inset-top));
+}
+
+.shell {
+  max-width: 1280px;
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-right: max(var(--page-gutter), env(safe-area-inset-right));
+  padding-bottom: max(40px, env(safe-area-inset-bottom));
+  padding-left: max(var(--page-gutter), env(safe-area-inset-left));
+}
+
+.topbar {
+  top: var(--header-gap);
+  min-width: 0;
+}
+
+.workspaceHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.workspaceHeader .accountActions {
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.brand,
+.titleRow > div,
+.jobDetails,
+.applicationDetails,
+.requestItem > div,
+.option .left,
+.sumline b {
+  min-width: 0;
+}
+
+.logo,
+.workspaceHeader .signOut {
+  flex-shrink: 0;
+}
+
+.viewTab,
+.signOut,
+.authSwitch,
+.approveButton,
+.rejectButton,
+.jobAccept,
+.option,
+.cleanerBtn {
+  min-height: 44px;
+}
+
+.viewTab,
+.signOut {
+  padding-inline: clamp(8px, 1.4vw, 14px);
+}
+
+.layout {
+  grid-template-columns: minmax(0, 1.6fr) minmax(285px, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.layout > *,
+.workspacePage,
+.cleanerPage > *,
+.card,
+.addressFields > *,
+.landingPhoto {
+  min-width: 0;
+}
+
+.summary {
+  top: calc(var(--header-gap) + 78px);
+}
+
+.previewGrid,
+.cleaners {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.services {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.preview {
+  height: clamp(74px, 11vw, 110px);
+}
+
+.addressFields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.shell :is(input, textarea) {
+  min-width: 0;
+  font-size: 16px;
+  scroll-margin-block: 132px 20px;
+}
+
+.total,
+.status,
+.authError,
+.authMessage,
+.jobDetails,
+.requestItem > div,
+.applicationDetails,
+.titleRow h2 {
+  overflow-wrap: anywhere;
+}
+
+.requestStatus {
+  align-self: center;
+}
+
+.card .accountActions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .summary {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .landingHero,
+  .landingSteps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .landingHero {
+    border-radius: 26px;
+  }
+
+  .landingPhoto {
+    aspect-ratio: 1.42;
+    border-radius: 18px;
+  }
+
+  .landingIntro p {
+    margin: 16px 0 20px;
+  }
+
+  .landingAbout,
+  .landingSteps li {
+    padding: 18px;
+  }
+
+  .card {
+    padding: clamp(16px, 3.4vw, 24px);
+  }
+
+  .authCard {
+    margin-block: clamp(18px, 5vw, 40px);
+  }
+}
+
+@media (max-width: 620px) {
+  .topbar {
+    gap: 8px;
+    margin-bottom: 16px;
+    border-radius: 24px;
+  }
+
+  .workspaceHeader {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .workspaceHeader .viewNav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+  }
+
+  .topbar.landingHeader {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .landingNav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .landingNavLink {
+    padding-inline: 4px;
+    font-size: clamp(.75rem, 3.5vw, .875rem);
+  }
+
+  .landingGuide {
+    scroll-margin-top: 150px;
+  }
+
+  .viewTab {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 5px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .hero {
+    min-height: 210px;
+    padding: clamp(18px, 5vw, 30px);
+    border-radius: 28px;
+  }
+
+  .hero h1,
+  .hero p {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(29px, 8vw, 42px);
+  }
+
+  .hero::before,
+  .hero::after {
+    opacity: .45;
+  }
+
+  .hero::after {
+    right: -8%;
+  }
+
+  .services,
+  .addressFields,
+  .customRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service {
+    min-height: 0;
+  }
+
+  .previewGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .customRow {
+    display: grid;
+    gap: 5px;
+  }
+
+  .jobItem,
+  .applicationItem,
+  .requestItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .jobAccept {
+    width: 100%;
+  }
+
+  .requestStatus {
+    align-self: flex-start;
+  }
+
+  .applicationActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .applicationStatus {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 420px) {
+  .landingGuide {
+    scroll-margin-top: 192px;
+  }
+
+  .landingActions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .landingIntro h1 {
+    font-size: clamp(30px, 9vw, 38px);
+  }
+
+  .cleaners {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .option {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
+  .option .pill {
+    text-align: right;
+    white-space: normal;
+  }
+}
+
+@media (max-height: 760px) {
+  .summary {
+    position: static;
+  }
+}
+
+@media (max-height: 520px) {
+  .topbar {
+    position: relative;
+    top: auto;
+  }
+
+  .shell :is(input, textarea) {
+    scroll-margin-top: 20px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 620px) {
+  .landingHero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .86fr);
+  }
+
+  .landingPhoto {
+    aspect-ratio: 1.42;
+  }
+}

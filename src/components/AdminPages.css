@@ -1,0 +1,62 @@
+.adminWorkspace { display: grid; gap: 20px; min-width: 0; }
+.adminWorkspace .card { margin: 0; min-width: 0; }
+.adminWorkspace .adminIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34%;
+  padding: 0;
+  overflow: hidden;
+}
+.adminIntro > div { align-self: center; padding: 32px; }
+.adminIntro h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); font-weight: 750; line-height: 1.1; letter-spacing: -.055em; }
+.adminIntro p { margin: 8px 0 0; max-width: 54ch; color: var(--muted); line-height: 1.5; }
+.adminIntro img { width: 100%; height: 100%; min-height: 144px; max-height: 192px; object-fit: cover; object-position: center 57%; }
+.adminWorkspace .adminQueue { padding: 24px; }
+.adminQueueToolbar, .adminRowTitle, .adminQueue .jobModeration, .adminQueue .applicationActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.adminQueueToolbar { justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.adminQueueToolbar h2 { margin: 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -.035em; }
+.adminQueue .jobFilters { gap: 8px; margin-bottom: 16px; }
+.adminQueue .jobFilters [aria-pressed="true"] { background: var(--cobalt-tint); }
+.adminQueue :is(.jobItem, .applicationItem) { align-items: flex-start; padding-block: 24px; }
+.adminQueue article:last-of-type { padding-bottom: 0; }
+.adminQueue :is(.jobDetails, .applicationDetails) { min-width: 0; gap: 8px; overflow-wrap: anywhere; }
+.adminRowTitle { gap: 8px 16px; }
+.adminRowTitle :is(h2,h3) { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
+.adminQueue .adminStatus { padding: 4px 10px; border-radius: 999px; color: var(--cobalt-hover); background: var(--cobalt-tint); text-transform: capitalize; font-size: .8125rem; font-weight: 650; }
+.adminQueue .adminStatus[data-status="pending"] { color: #775011; background: #faf0d9; }
+.adminQueue .adminStatus:is([data-status="approved"], [data-status="open"]) { color: #315a47; background: #e4eee5; }
+.adminQueue .adminStatus[data-status="rejected"] { color: #973d36; background: #fae8e5; }
+.adminLocation { margin: 0; font-size: 1rem; }
+.adminQueue .jobDetails > span { font-size: .875rem; }
+.adminApplicantFacts { display: grid; gap: 8px; margin: 8px 0 0; font-size: .875rem; }
+.adminApplicantFacts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; }
+.adminApplicantFacts dt, .adminIdentifier { color: var(--muted); }
+.adminApplicantFacts dd { margin: 0; }
+.adminIdentifier { font-size: .8125rem; }
+.adminIdentifier summary { width: fit-content; min-height: 44px; padding-block: 12px; cursor: pointer; }
+.adminIdentifier summary:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.adminQueue .rejectButton { color: #89392e; }
+.adminQueue .jobDeleteConfirmation { flex-basis: 100%; padding: 12px; border-radius: 12px; background: #fff4ef; }
+.adminQueue > .historyMessage { margin: 8px 0 0; padding: 24px; border: 1px dashed var(--control-line); border-radius: 16px; text-align: center; }
+.adminQueue > :is(.authMessage,.authError) { margin-block: 16px; }
+@media (max-width: 800px) {
+  .adminQueue :is(.jobItem, .applicationItem) { flex-direction: column; align-items: stretch; gap: 16px; }
+  .adminQueue .applicationActions { justify-content: flex-start; }
+  .adminIntro > div, .adminWorkspace .adminQueue { padding: 20px; }
+}
+@media (max-width: 520px) {
+  .adminWorkspace .adminIntro { grid-template-columns: minmax(0, 1fr) 24%; }
+  .adminIntro > div, .adminWorkspace .adminQueue { padding: 16px; }
+  .adminIntro p { font-size: .875rem; }
+  .adminQueue .jobFilters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .adminQueue .jobFilters button { padding-inline: 6px; }
+}
+
+/* Keep the applicant in frame when the interview photo becomes a narrow strip. */
+@media (max-width: 520px) {
+  .adminPage .adminIntro img { object-position: 29% center; }
+}

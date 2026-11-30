@@ -1,0 +1,47 @@
+.jobDetailsDialog {
+  width: min(720px, calc(100% - 28px));
+}
+
+.jobDetailsFacts,
+.jobMediaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 12px;
+}
+
+.jobDetailsFacts {
+  margin: 0 0 20px;
+}
+
+.jobDetailsFacts dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.jobDetailsFacts dd {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.jobDetailsDialog h3 {
+  font-weight: 800;
+}
+
+.jobMediaGrid {
+  margin: 10px 0;
+}
+
+.jobMediaGrid :is(img, video) {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  background: var(--stone);
+  object-fit: contain;
+}
+
+.jobMediaGrid p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}

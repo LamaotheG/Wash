@@ -1,0 +1,407 @@
+:root {
+  --cobalt: #254ed4;
+  --cobalt-tint: #e4e8f2;
+  --stone: #ebe8df;
+  --surface: #f8f6f0;
+  --text: #272a31;
+  --cobalt-hover: #183aaf;
+  --muted: #535760;
+  --line: #d7d4cc;
+  --control-line: #a39e92;
+  --radius: 28px;
+  --glass-shadow: inset 0 1px 1px #fffffff2, 0 12px 36px #272a3110, 0 2px 6px #272a3108;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 88% 8%, #ccd5f0 0, transparent 35rem),
+    radial-gradient(ellipse at 12% 25%, #fcfaf3 0, transparent 38rem),
+    var(--stone);
+  background-attachment: fixed;
+}
+
+.shell {
+  padding-top: 16px;
+}
+
+.topbar,
+.hero,
+.card,
+.authCard {
+  background: linear-gradient(155deg, #ffffffba, #faf8f168);
+  border: 1px solid #ffffffde;
+  box-shadow: var(--glass-shadow);
+}
+
+.topbar {
+  position: sticky;
+  z-index: 20;
+  top: 12px;
+  height: auto;
+  min-height: 62px;
+  margin-bottom: 24px;
+  padding: 8px 12px;
+  gap: 16px;
+  border-radius: 32px;
+  background-color: #f5f3eceb;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar {
+    background: #f8f6efad;
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+  }
+}
+
+.logo {
+  box-shadow: 0 3px 7px #254ed426;
+}
+
+.brandname {
+  color: var(--text);
+  font-size: 23px;
+}
+
+.brandTop {
+  justify-self: start;
+  width: fit-content;
+  border-radius: 15px;
+  text-decoration: none;
+}
+
+.brandTop:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 4px;
+}
+
+.viewNav {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #ffffffa6;
+  border-radius: 999px;
+  background: #3033410a;
+  box-shadow: inset 0 1px 3px #272a3110;
+}
+
+.viewTab {
+  position: relative;
+  z-index: 1;
+  color: var(--text);
+  border-color: transparent;
+  background: transparent;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.viewTab[aria-pressed="true"],
+.viewTab:hover {
+  color: var(--cobalt-hover);
+}
+
+.viewNav:not([data-positioned]) .viewTab[aria-pressed="true"],
+.signOut,
+.authSwitch {
+  border-color: #ffffffc9;
+  background: linear-gradient(#ffffffde, #ffffff7d);
+  box-shadow: 0 2px 7px #272a3114;
+}
+
+.signOut,
+.authSwitch {
+  color: var(--text);
+}
+
+.signOut:hover:not(:disabled),
+.authSwitch:hover {
+  color: var(--cobalt-hover);
+  border-color: var(--cobalt-hover);
+}
+
+.viewNavLens {
+  position: absolute;
+  inset-block: 3px;
+  left: 0;
+  width: var(--lens-width, 0px);
+  transform: translateX(var(--lens-offset, 0px));
+  pointer-events: none;
+  transition:
+    transform 400ms cubic-bezier(.24, .82, .22, 1),
+    width 400ms cubic-bezier(.24, .82, .22, 1);
+}
+
+.viewNav:not([data-positioned]) .viewNavLens {
+  visibility: hidden;
+}
+
+.viewNavGlass {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #ffffffd6;
+  border-radius: 999px;
+  background:
+    linear-gradient(115deg, transparent 35%, #ffffffc4 50%, transparent 64%),
+    linear-gradient(176deg, #fffef5e6, #f8f9ffbf 52%, #cbd8fdba);
+  background-size: 240% 100%, 100% 100%;
+  background-position: 100% 0, center;
+  box-shadow: inset 0 1px 1px var(--surface), inset 0 -1px 2px #254ed442, 0 3px 9px #272a3129;
+  -webkit-backdrop-filter: blur(8px) saturate(145%);
+  backdrop-filter: blur(8px) saturate(145%);
+}
+
+.hero {
+  isolation: isolate;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(26px, 5vw, 62px);
+  border-radius: 36px;
+  background:
+    radial-gradient(ellipse at 91% 74%, #c3ceebad, transparent 47%),
+    linear-gradient(120deg, #fffdf4d9, #ece8df77);
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: 1;
+  height: auto;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 30% 21%, #fffffff0, transparent 44%),
+    radial-gradient(ellipse at 72% 84%, #8ea4e0a6, transparent 57%),
+    linear-gradient(135deg, #ffffff70, #d5def34d 55%, #ffffffa3);
+  box-shadow: inset 0 1px 5px var(--surface), inset 0 -12px 34px #254ed423, 0 16px 38px #272a3126;
+}
+
+.hero::before {
+  width: clamp(170px, 26vw, 355px);
+  right: 4%;
+  top: -22%;
+}
+
+.hero::after {
+  width: clamp(85px, 14vw, 180px);
+  right: 15%;
+  top: 55%;
+}
+
+.hero h1 {
+  max-width: min(680px, 76%);
+  line-height: 1.02;
+}
+
+.hero p {
+  max-width: min(440px, 75%);
+}
+
+.step {
+  background: linear-gradient(#fff, #e9ecf5);
+  color: var(--cobalt);
+  box-shadow: inset 0 1px 1px #ffffff92, 0 2px 6px #272a311a;
+}
+
+.summary {
+  top: 94px;
+}
+
+.totalBox {
+  background:
+    radial-gradient(ellipse at top right, #596987, transparent 68%),
+    linear-gradient(150deg, #424752, #262930);
+  border: 1px solid #ffffff4d;
+  box-shadow: inset 0 1px 1px #ffffff4d, 0 9px 22px #272a3129;
+}
+
+.authCard {
+  margin-block: clamp(30px, 6vh, 72px);
+  padding: clamp(22px, 5vw, 42px);
+}
+
+.authCard h1 {
+  margin-top: 0;
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 760;
+  line-height: 1.1;
+}
+
+.card input[type="text"],
+.card input[type="number"],
+.authForm input,
+.authForm select,
+.cleanerApplication textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1px solid var(--control-line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: inset 0 2px 5px #272a3109;
+}
+
+.authForm select {
+  display: block;
+  margin-top: 7px;
+  appearance: auto;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.service,
+.option,
+.cleanerBtn {
+  border: 1px solid #ffffffd4;
+  background: linear-gradient(#ffffffa8, #f1efe896);
+  box-shadow: 0 2px 6px #272a3113;
+}
+
+.service .icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--cobalt-tint);
+  font-size: 23px;
+}
+
+.service.active,
+.option.active,
+.cleanerBtn.active {
+  border: 1px solid var(--cobalt);
+  background: linear-gradient(#f8faff, #e0e7fa);
+  box-shadow: inset 0 0 0 1px var(--cobalt);
+}
+
+.checkout,
+.jobAccept,
+.approveButton {
+  border: 1px solid var(--cobalt);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3a63e0, var(--cobalt-hover));
+  box-shadow: inset 0 1px 1px #ffffff52, 0 5px 14px #254ed42b;
+}
+
+.checkout:hover:not(:disabled),
+.jobAccept:hover:not(:disabled),
+.approveButton:hover:not(:disabled) {
+  border-color: var(--cobalt-hover);
+  background: var(--cobalt-hover);
+  color: var(--surface);
+}
+
+.shell :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.upload,
+.micro {
+  background: var(--stone);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .topbar,
+  .card,
+  .authCard {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .viewNavGlass {
+    background: var(--cobalt-tint);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workspacePage,
+  .landingMain,
+  .profileDialog[open] {
+    animation: wash-enter 200ms cubic-bezier(.2, .7, .2, 1);
+  }
+}
+
+@keyframes wash-enter {
+  from { opacity: .65; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .viewNavLens, .viewTab { transition: none; }
+}
+
+.bookingSchedule {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 12px;
+}
+
+.bookingSchedule input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--control-line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.bookingCleaner {
+  margin-top: 8px;
+}
+
+.bookingCleaner summary {
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--cobalt-hover);
+  cursor: pointer;
+}
+
+.bookingCleanerPortrait {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.bookingCleanerPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bookingCleanerInitials {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--cobalt-tint);
+  color: var(--cobalt-hover);
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.bookingCleanerContact a { text-decoration: none; }
+.bookingCleanerContact a:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.bookingCleaner .accountActions {
+  margin-block: 8px;
+}
